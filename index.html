@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1db954">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Budget Buddy 💰</title>
+
+  <!-- 🎨 Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- 📊 Chart.js + jsPDF -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <!-- 🏷 Header -->
+    <header>
+      <h1>Smart Budget Buddy 💰</h1>
+      <button id="logoutBtn" style="display:none;">🚪 Logout</button>
+    </header>
+
+    <!-- 🔐 Authentication Section -->
+    <section id="authSection" class="auth-section">
+      <!-- Login Box -->
+      <div id="loginForm" class="auth-box">
+        <h2>Login</h2>
+        <input type="email" id="loginEmail" placeholder="Enter email" />
+        <input type="password" id="loginPassword" placeholder="Enter password" />
+        <button class="btn primary" onclick="login()">Login</button>
+        <p class="switch-text">
+          Don’t have an account?
+          <a href="#" onclick="toggleAuth('signup')">Sign up</a>
+        </p>
+      </div>
+
+      <!-- Signup Box -->
+      <div id="signupForm" class="auth-box" style="display:none;">
+        <h2>Sign Up</h2>
+        <input type="email" id="signupEmail" placeholder="Enter email" />
+        <input type="password" id="signupPassword" placeholder="Enter password" />
+        <button class="btn primary" onclick="signup()">Create Account</button>
+        <p class="switch-text">
+          Already have an account?
+          <a href="#" onclick="toggleAuth('login')">Login</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- 💰 Budget App Section -->
+    <div id="budgetSection" style="display:none;">
+      <!-- 🧾 Transaction Form -->
+      <section class="form-section">
+        <input type="number" id="amount" placeholder="Enter amount" />
+        <input type="text" id="note" placeholder="Enter note" />
+        <select id="type">
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <select id="category">
+          <option value="Food">Food</option>
+          <option value="Travel">Travel</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Salary">Salary</option>
+          <option value="Other">Other</option>
+        </select>
+        <button class="btn primary" onclick="addTransaction()">➕ Add</button>
+      </section>
+
+      <!-- 🔍 Search + Filter Row -->
+      <div class="search-filter-row">
+        <input type="text" id="search" placeholder="🔍 Search..." onkeyup="filterTransactions()" />
+        <select id="categoryFilter" onchange="filterTransactions()">
+          <option value="all">All Categories</option>
+          <option value="Food">Food</option>
+          <option value="Travel">Travel</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Salary">Salary</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <!-- 📊 Summary Section -->
+      <section class="summary-cards">
+        <div class="card income">Income: ₹<span id="totalIncome">0</span></div>
+        <div class="card expense">Expense: ₹<span id="totalExpense">0</span></div>
+        <div class="card balance">Balance: ₹<span id="balance">0</span></div>
+      </section>
+
+      <!-- ⚠️ Daily Limit Section -->
+<section class="limit-warning">
+  <label for="dailyLimit">Daily Limit:</label>
+  <input type="number" id="dailyLimit" onchange="checkLimit()" placeholder="Enter your daily limit" />
+
+  <!-- Warning Message -->
+  <p id="warning" style="display:none;">⚠️ Limit exceeded!</p>
+
+  <!-- Progress Bar and Text -->
+  <div id="limitProgressContainer" style="display:none;">
+    <progress id="limitProgress" value="0" max="100"></progress>
+    <p id="limitText">Used: 0% of your daily limit</p>
+  </div>
+</section>
+
+
+      <!-- 📋 Transactions -->
+      <section class="transactions">
+        <h3>Transactions</h3>
+        <ul id="transactionList"></ul>
+      </section>
+
+      <!-- 📈 Charts -->
+      <section class="charts">
+        <h3>Visual Breakdown</h3>
+        <canvas id="pieChart" width="300" height="300"></canvas>
+        <canvas id="barChart" width="400" height="300"></canvas>
+      </section>
+
+      <!-- ⬇️ Download PDF -->
+      <button class="download-btn" onclick="downloadPDF()">⬇️ Download PDF</button>
+    </div>
+  </div>
+
+  <!-- 🔥 Firebase + JS -->
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+/* 🎓 Smart Budget Buddy – College Project Edition */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0b0f16, #111827, #0d1117);
+  color: #e6edf3;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+/* 🔲 Main Container */
+.container {
+  width: 95%;
+  max-width: 1050px;
+  background: rgba(22, 27, 34, 0.85);
+  border-radius: 20px;
+  padding: 25px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 30px rgba(88, 166, 255, 0.1);
+  transition: all 0.3s ease-in-out;
+}
+
+/* 🏷 Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  color: #58a6ff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-shadow: 0 0 8px rgba(88, 166, 255, 0.3);
+}
+
+#logoutBtn {
+  background: transparent;
+  color: #ff7b72;
+  border: 1px solid #ff7b72;
+  padding: 8px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+#logoutBtn:hover {
+  background: #ff7b72;
+  color: #0d1117;
+  box-shadow: 0 0 10px rgba(255, 123, 114, 0.4);
+}
+
+/* 🧠 AUTH SECTION (Login/Signup Toggle UI) */
+/* 🧩 Auth Box (Login / Signup) */
+.auth-box {
+  background: rgba(28, 33, 40, 0.85);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 0 20px rgba(88, 166, 255, 0.1);
+  max-width: 400px;
+  margin: 40px auto;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.auth-box h2 {
+  color: #58a6ff;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.auth-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 8px;
+  background: #0d1117;
+  color: #fff;
+  outline: none;
+  box-shadow: 0 0 6px rgba(88, 166, 255, 0.1);
+  transition: 0.3s;
+}
+
+.auth-box input:focus {
+  box-shadow: 0 0 8px rgba(88, 166, 255, 0.3);
+}
+
+.switch-text {
+  margin-top: 15px;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.switch-text a {
+  color: #58a6ff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.switch-text a:hover {
+  text-decoration: underline;
+  color: #1f6feb;
+}
+
+/* 🔄 Toggle Links */
+.toggle-links {
+  margin-top: 15px;
+  color: #c9d1d9;
+}
+.toggle-links span {
+  color: #58a6ff;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.toggle-links span:hover {
+  color: #1f6feb;
+}
+
+/* 🧾 Form Section */
+.form-section {
+  background: rgba(28, 33, 40, 0.8);
+  padding: 18px;
+  border-radius: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 15px rgba(0, 255, 170, 0.15);
+}
+
+/* 🔍 Search + Filter Row */
+.search-filter-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.search-filter-row input[type="text"],
+.search-filter-row select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: #0d1117;
+  color: #fff;
+  min-width: 160px;
+  transition: 0.2s ease;
+  box-shadow: 0 0 6px rgba(88, 166, 255, 0.15);
+}
+
+.search-filter-row input:focus,
+.search-filter-row select:focus {
+  outline: 1px solid #58a6ff;
+  box-shadow: 0 0 8px rgba(88, 166, 255, 0.3);
+}
+
+.form-section input,
+.form-section select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: #0d1117;
+  color: #fff;
+  min-width: 140px;
+  transition: 0.2s ease;
+}
+.form-section input:focus,
+.form-section select:focus {
+  outline: 1px solid #58a6ff;
+  box-shadow: 0 0 6px rgba(88, 166, 255, 0.3);
+}
+
+.btn.primary {
+  background: #1f6feb;
+  border: none;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+.btn.primary:hover {
+  background: #58a6ff;
+  box-shadow: 0 0 10px rgba(88, 166, 255, 0.3);
+}
+
+/* 💰 Summary Cards */
+.summary-cards {
+  display: flex;
+  justify-content: space-around;
+  margin: 25px 0;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.card {
+  padding: 20px;
+  border-radius: 15px;
+  min-width: 180px;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(6px);
+  transition: 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 15px rgba(88, 166, 255, 0.15);
+}
+
+.card.income {
+  border: 1px solid #2ea043;
+  color: #2ea043;
+}
+.card.expense {
+  border: 1px solid #ff6b6b;
+  color: #ff6b6b;
+}
+.card.balance {
+  border: 1px solid #58a6ff;
+  color: #58a6ff;
+}
+
+/* 📋 Transactions */
+.transactions {
+  background: rgba(28, 33, 40, 0.8);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(88, 166, 255, 0.1);
+}
+.transactions h3 {
+  color: #58a6ff;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+#transactionList {
+  list-style: none;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+#transactionList li {
+  padding: 10px 12px;
+  border-bottom: 1px solid #30363d;
+  transition: 0.2s ease;
+}
+#transactionList li:hover {
+  background: rgba(88, 166, 255, 0.08);
+}
+
+/* 🔸 Daily Limit Section Styles */
+.limit-warning {
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.limit-warning label {
+  font-weight: 500;
+  color: #e5e7eb;
+  margin-right: 8px;
+}
+
+.limit-warning input {
+  background: #0d1117;
+  color: #e5e7eb;
+  border: 1px solid #444;
+  padding: 6px 10px;
+  border-radius: 6px;
+  width: 150px;
+}
+
+.limit-warning input:focus {
+  outline: none;
+  border-color: #58a6ff;
+  box-shadow: 0 0 6px #58a6ff55;
+}
+
+.limit-warning #warning {
+  color: #ff6b6b;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+/* 🔸 Progress Bar Styling */
+#limitProgressContainer {
+  margin-top: 10px;
+  text-align: center;
+}
+
+#limitProgress {
+  width: 230px;
+  height: 14px;
+  border-radius: 10px;
+  background-color: #1e1e2e;
+  border: 1px solid #333;
+  overflow: hidden;
+}
+
+/* Default Green */
+#limitProgress::-webkit-progress-value {
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+  border-radius: 10px;
+}
+
+/* Yellow */
+#limitProgress.yellow::-webkit-progress-value {
+  background: linear-gradient(90deg, #facc15, #fde047);
+}
+
+/* Red */
+#limitProgress.red::-webkit-progress-value {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+/* Firefox support */
+#limitProgress::-moz-progress-bar {
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+}
+
+#limitText {
+  font-size: 0.9rem;
+  color: #58a6ff;
+  margin-top: 6px;
+}
+
+
+
+/* ⬇️ Download Button */
+.download-btn {
+  display: block;
+  margin: 25px auto;
+  background: #238636;
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+.download-btn:hover {
+  background: #2ea043;
+  box-shadow: 0 0 10px rgba(46, 160, 67, 0.3);
+}
+
+/* 📊 Charts */
+.charts {
+  text-align: center;
+  margin-top: 25px;
+}
+canvas {
+  margin: 12px;
+  background: #0d1117;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 0 10px rgba(88, 166, 255, 0.1);
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .form-section,
+  .summary-cards,
+  .search-filter-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+    text-align: center;
+    width: 100%;
+  }
+
+  #logoutBtn {
+    margin-top: 10px;
+  }
+
+  .transactions {
+    padding: 15px;
+  }
+}
