@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Budget Buddy</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f5132">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+<div id="toast"></div>
+<div class="container">
+
+    <!-- ================= AUTH SECTION ================= -->
+<section id="authSection" class="auth-section">
+
+    <!-- Login -->
+    <div id="loginForm" class="auth-box">
+
+        <h2>Welcome Back 👋</h2>
+
+        <input
+            type="email"
+            id="loginEmail"
+            placeholder="Enter Email">
+
+        <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter Password">
+
+        <button
+            class="btn primary"
+            onclick="login()">
+            Login
+        </button>
+
+        <p class="switch-text">
+            Don't have an account?
+            <a href="#" onclick="toggleAuth('signup')">
+                Sign Up
+            </a>
+        </p>
+
+    </div>
+
+    <!-- Signup -->
+    <div
+        id="signupForm"
+        class="auth-box"
+        style="display:none;">
+
+        <h2>Create Account</h2>
+
+        <input
+            type="text"
+            id="signupName"
+            placeholder="Enter Full Name">
+            
+
+        <input
+            type="tel"
+            id="signupPhone"
+            placeholder="Enter Phone Number">
+            <small id="phoneError" class="error-text"></small>
+
+        <input
+            type="email"
+            id="signupEmail"
+            placeholder="Enter Email">
+            <small id="emailError" class="error-text"></small>
+
+        <input
+            type="password"
+            id="signupPassword"
+            placeholder="Enter Password">
+            <small id="passwordError" class="error-text"></small>
+
+        <button
+            class="btn primary"
+            onclick="signup()">
+            Create Account
+        </button>
+
+        <p class="switch-text">
+            Already have an account?
+            <a href="#" onclick="toggleAuth('login')">
+                Login
+            </a>
+        </p>
+
+    </div>
+
+</section>
+    <!-- ================= DASHBOARD ================= -->
+
+    <div
+        id="budgetSection"
+        class="dashboard"
+        style="display:none;">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>💰 Smart Budget Buddy</h2>
+            </div>
+              <ul class="menu">
+               <li onclick="showSection('dashboardSection', this)">🏠 Dashboard</li>
+               <li onclick="showSection('transactionSection', this)">💳 Transactions</li>
+               <li onclick="showSection('goalSection', this)">🎯 Goals</li>
+               <li onclick="showSection('reportSection', this)">📑 Reports</li>
+               <li onclick="showSection('settingSection', this)">⚙️ Settings</li>
+              </ul>
+            <button id="logoutBtn">
+                🚪 Logout
+            </button>
+
+        </aside>
+
+        <!-- Main Content -->
+
+<main class="main-content">
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboardSection" class="page-section">
+
+        <section class="summary-cards">
+
+            <div class="card income">
+                <h4>Total Income</h4>
+                <h2>₹<span id="totalIncome">0</span></h2>
+            </div>
+
+            <div class="card expense">
+                <h4>Total Expense</h4>
+                <h2>₹<span id="totalExpense">0</span></h2>
+            </div>
+
+            <div class="card balance">
+                <h4>Balance</h4>
+                <h2>₹<span id="balance">0</span></h2>
+            </div>
+
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="chart-card">
+                <h3>Expense Overview</h3>
+                <canvas id="pieChart"></canvas>
+            </div>
+
+            <div class="recent-card">
+                <h3>Recent Transactions</h3>
+                <ul id="transactionList"></ul>
+            </div>
+
+        </section>
+
+    </section>
+
+    <!-- TRANSACTIONS -->
+
+    <section
+        id="transactionSection"
+        class="page-section"
+        style="display:none;">
+
+        <section class="form-section">
+
+            <h3>Add Transaction</h3>
+
+            <input
+                type="number"
+                id="amount"
+                placeholder="Enter Amount">
+
+            <input
+                type="text"
+                id="note"
+                placeholder="Enter Note">
+
+            <select id="type">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+
+            <select id="category">
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Salary">Salary</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <button
+                class="btn primary"
+                onclick="addTransaction()">
+                ➕ Add Transaction
+            </button>
+
+        </section>
+
+        <section class="limit-warning">
+
+            <label>Daily Limit</label>
+
+            <input
+                type="number"
+                id="dailyLimit"
+                onchange="checkLimit()"
+                placeholder="Enter Daily Limit">
+
+            <p
+                id="warning"
+                style="display:none;">
+                ⚠️ Daily Limit Exceeded
+            </p>
+
+            <div
+                id="limitProgressContainer"
+                style="display:none;">
+
+                <progress
+                    id="limitProgress"
+                    value="0"
+                    max="100">
+                </progress>
+
+                <p id="limitText">
+                    Used: 0%
+                </p>
+
+            </div>
+
+        </section>
+
+    </section>
+
+    <!-- GOALS -->
+
+    <section id="goalSection"
+         class="page-section"
+         style="display:none;">
+
+  <div class="report-card">
+
+      <h3>🎯 Savings Goals</h3>
+
+      <input
+          type="number"
+          id="goalAmount"
+          class="full-input"
+          placeholder="Enter Target Amount">
+
+      <button
+          class="goal-btn">
+          Save Goal
+      </button>
+
+  </div>
+
+</section>
+
+    <!-- REPORTS -->
+
+    <section
+        id="reportSection"
+        class="page-section"
+        style="display:none;">
+
+        <section class="report-card">
+
+            <h3>Reports & Analytics</h3>
+
+            <canvas id="barChart"></canvas>
+
+            <button
+                class="download-btn"
+                onclick="downloadPDF()">
+
+                ⬇ Download Report
+
+            </button>
+
+        </section>
+
+    </section>
+
+    <!-- SETTINGS -->
+<section
+    id="settingSection"
+    class="page-section"
+    style="display:none;">
+
+    <div class="report-card">
+
+        <h3>⚙️ Settings</h3>
+
+        <!-- User Profile -->
+
+        <div class="setting-group">
+
+            <h4>👤 Profile</h4>
+
+            <p>
+                Email:
+                <span id="userEmail">
+                    Loading...
+                </span>
+            </p>
+
+        </div>
+
+        <!-- Budget Settings -->
+
+        <div class="setting-group">
+
+            <h4>💰 Budget Settings</h4>
+
+            <input
+                type="number"
+                id="settingDailyLimit"
+                placeholder="Set Daily Budget">
+
+            <button
+                class="btn primary"
+                onclick="saveDailyLimit()">
+
+                Save Daily Limit
+
+            </button>
+
+        </div>
+
+        <!-- Data Management -->
+
+        <div class="setting-group">
+
+            <h4>📊 Data Management</h4>
+
+            <button
+                class="btn primary"
+                onclick="downloadPDF()">
+
+                Download Report
+
+            </button>
+
+        </div>
+
+        <!-- Account -->
+
+        <div class="setting-group">
+
+            <h4>🔐 Account</h4>
+
+            <button
+                id="logoutBtn2"
+                class="logout-btn">
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+</main>
+
+                   
+
+             
+
+    </div>
+
+</div>
+
+<script type="module" src="firebase.js"></script>
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
