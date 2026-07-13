@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,86 +20,136 @@
 <div class="container">
 
     <!-- ================= AUTH SECTION ================= -->
-<section id="authSection" class="auth-section">
+<section id="authSection" class="auth-container">
 
-    <!-- Login -->
-    <div id="loginForm" class="auth-box">
+    <!-- LEFT SIDE -->
+    <div class="auth-left">
 
-        <h2>Welcome Back 👋</h2>
+        <div class="brand-content">
 
-        <input
-            type="email"
-            id="loginEmail"
-            placeholder="Enter Email">
+            <img src="icon-512.png" class="brand-logo" alt="logo">
 
-        <input
-            type="password"
-            id="loginPassword"
-            placeholder="Enter Password">
+            <h1>
+                Smart<br>
+                Budget<br>
+                Buddy
+            </h1>
 
-        <button
-            class="btn primary"
-            onclick="login()">
-            Login
-        </button>
+            <p>
+                Track. Plan. Save. Grow.
+            </p>
 
-        <p class="switch-text">
-            Don't have an account?
-            <a href="#" onclick="toggleAuth('signup')">
-                Sign Up
-            </a>
-        </p>
+            <img src="coins.png" class="auth-illustration" alt="illustration">
 
+        </div>
     </div>
 
-    <!-- Signup -->
-    <div
-        id="signupForm"
-        class="auth-box"
-        style="display:none;">
+  <!-- RIGHT SIDE -->
+
+<div class="auth-right">
+
+<div id="loginForm" class="auth-box">
+<h2>Welcome Back!</h2>
+<p class="subtitle">Login to continue</p>
+
+<div class="auth-tabs">
+    <button class="tab active">Login</button>
+    <button class="tab"
+            onclick="toggleAuth('signup')">
+        Sign Up
+    </button>
+</div>
+
+<input type="email"
+       id="loginEmail"
+       placeholder="📧 Email">
+
+<input type="password"
+       id="loginPassword"
+       placeholder="🔒 Password">
+
+<div class="auth-options">
+
+    <label class="remember">
+        <input
+type="checkbox"
+id="rememberMe">
+        Remember Me
+    </label>
+
+  <a
+href="#"
+class="forgot-link"
+onclick="forgotPassword(); return false;">
+Forgot Password?
+</a>
+
+</div>
+<button
+class="btn primary"
+onclick="login()">
+    Login
+</button>
+
+<div class="divider">
+    OR
+</div>
+<button
+class="google-btn"
+onclick="googleLogin()">
+    Continue with Google
+</button>
+</div>
+</div>
+<!-- Signup -->
+ <div id="signupForm"
+         class="auth-box"
+         style="display:none;">
 
         <h2>Create Account</h2>
 
-        <input
-            type="text"
-            id="signupName"
-            placeholder="Enter Full Name">
-            
+    <input type="text"
+           id="signupName"
+           placeholder="Enter Full Name">
 
-        <input
-            type="tel"
-            id="signupPhone"
-            placeholder="Enter Phone Number">
-            <small id="phoneError" class="error-text"></small>
+    <input type="tel"
+           id="signupPhone"
+           placeholder="Enter Phone Number">
 
-        <input
-            type="email"
-            id="signupEmail"
-            placeholder="Enter Email">
-            <small id="emailError" class="error-text"></small>
+    <small id="phoneError"
+           class="error-text"></small>
 
-        <input
-            type="password"
-            id="signupPassword"
-            placeholder="Enter Password">
-            <small id="passwordError" class="error-text"></small>
+    <input type="email"
+           id="signupEmail"
+           placeholder="Enter Email">
 
-        <button
-            class="btn primary"
-            onclick="signup()">
-            Create Account
-        </button>
+    <small id="emailError"
+           class="error-text"></small>
 
-        <p class="switch-text">
-            Already have an account?
-            <a href="#" onclick="toggleAuth('login')">
-                Login
-            </a>
-        </p>
+    <input type="password"
+           id="signupPassword"
+           placeholder="Enter Password">
 
-    </div>
+    <small id="passwordError"
+           class="error-text"></small>
 
+    <button
+        class="btn primary"
+        onclick="signup()">
+        Create Account
+    </button>
+
+    <p class="switch-text">
+        Already have an account?
+        <a href="#"
+           onclick="toggleAuth('login')">
+           Login
+        </a>
+    </p>
+
+</div>
 </section>
+</div>
     <!-- ================= DASHBOARD ================= -->
 
     <div
@@ -389,9 +438,8 @@
     </div>
 
 </div>
-
-<script type="module" src="firebase.js"></script>
-<script type="module" src="script.js"></script>
-
+  <!-- 🔥 Firebase + JS -->
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>

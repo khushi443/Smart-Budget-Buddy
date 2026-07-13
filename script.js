@@ -1,12 +1,17 @@
 // -------------------- Firebase Imports --------------------
-
 import { auth, db } from "./firebase.js";
 
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
-  onAuthStateChanged
+  onAuthStateChanged,
+  GoogleAuthProvider,
+  signInWithPopup,
+  browserLocalPersistence,
+  browserSessionPersistence,
+  setPersistence,
+  sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-auth.js";
 
 import {
@@ -27,6 +32,7 @@ let pieChart;
 let barChart;
 
 // -------------------- Toggle Auth --------------------
+const provider = new GoogleAuthProvider();
 
 function toggleAuth(form) {
 
@@ -144,34 +150,103 @@ window.signup = async function () {
 
 };
 // -------------------- Login --------------------
-
 window.login = async function () {
 
-  const email =
-    document.getElementById("loginEmail").value.trim();
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value.trim();
 
-  const password =
-    document.getElementById("loginPassword").value.trim();
+    const remember = document.getElementById("rememberMe").checked;
 
-  if (!email || !password) {
-    showToast("Please fill all fields");
+    try{
+
+        await setPersistence(
+            auth,
+            remember
+            ? browserLocalPersistence
+            : browserSessionPersistence
+        );
+
+        await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        showToast("Login Successful","success");
+
+    }
+
+    catch(error){
+
+        showToast(error.message);
+
+    }
+
+}
+window.googleLogin = async function(){
+
+    try{
+const result = await signInWithPopup(auth, provider);
+
+await setDoc(
+doc(db, "users", result.user.uid),
+{
+name: result.user.displayName,
+email: result.user.email,
+phone: result.user.phoneNumber || ""
+},
+{ merge: true }
+);
+
+showToast(
+"Google Login Successful",
+"success"
+);
+    }
+
+    catch(error){
+
+        showToast(error.message);
+
+    }
+
+}
+window.forgotPassword = async function(){
+
+const email =
+document.getElementById("loginEmail").value.trim();
+
+if(email===""){
+
+showToast("Enter your email first");
+
+return;
+
+}
+
+try{
+
+await sendPasswordResetEmail(auth,email);
+
+showToast(
+"Password reset email sent",
+"success"
+);
+
+
+}
+
+catch(error){
+
+showToast(error.message);
+
+}
+
+}
+if(email==="" || password===""){
+    showToast("Please enter email and password");
     return;
-  }
-
-  try {
-
-    await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
-  } catch (error) {
-
-    showToast(error.message);
-
-  }
-};
+}
 
 // -------------------- Logout --------------------
 
@@ -182,6 +257,15 @@ if (logoutBtn) {
   logoutBtn.addEventListener("click", () => {
     signOut(auth);
   });
+}
+const logoutBtn =
+document.getElementById("logoutBtn");
+const logoutBtn2 = document.getElementById("logoutBtn2");
+
+if (logoutBtn2) {
+    logoutBtn2.addEventListener("click", () => {
+        signOut(auth);
+    });
 }
 
 // -------------------- Auth State --------------------
@@ -677,4 +761,5 @@ function showToast(message,type="error"){
     setTimeout(()=>{
         toast.style.display = "none";
     },3000);
+    
 };
