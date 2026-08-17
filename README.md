@@ -176,12 +176,6 @@ Smart-Budget-Buddy
 
 ---
 
-## ⚙ Settings
-
-![Settings](assets/screenshots/7.png)
-
----
-
 # 🚀 Getting Started
 
 ## Clone Repository
